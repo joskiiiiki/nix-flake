@@ -3,24 +3,24 @@
   stylix = {
     enable = true;
 
-    # Horizon Terminal
+    # Black with white/slate accents
     base16Scheme = {
       base00 = "#000000";
-      base01 = "#1f1f1f";
-      base02 = "#2e2e2e";
-      base03 = "#a1a1a1";
-      base04 = "#878787";
-      base05 = "#ededed";
-      base06 = "#f5f5f5";
+      base01 = "#0f172a";
+      base02 = "#1e293b";
+      base03 = "#64748b";
+      base04 = "#94a3b8";
+      base05 = "#e2e8f0";
+      base06 = "#f1f5f9";
       base07 = "#ffffff";
-      base08 = "#52a8ff";
-      base09 = "#ff9907";
-      base0A = "#52a8ff";
-      base0B = "#c472fb";
-      base0C = "#52a8ff";
-      base0D = "#62c073";
-      base0E = "#1da9b0";
-      base0F = "#f75f8f";
+      base08 = "#cbd5e1";
+      base09 = "#94a3b8";
+      base0A = "#e2e8f0";
+      base0B = "#b0bccd";
+      base0C = "#cbd5e1";
+      base0D = "#f8fafc";
+      base0E = "#94a3b8";
+      base0F = "#64748b";
     };
 
     cursor = {
