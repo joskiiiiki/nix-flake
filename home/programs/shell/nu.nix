@@ -59,6 +59,9 @@
         alias rm-unsafe = rm;
         alias rm-notrash = rm -i;
         alias rm = rm -i -t
+
+        # aliases can't hold multiple commands in nushell (everything after `;` runs at startup)
+        def gcu [] { git add .; git commit -m 'Update' }
       '';
     # NOTE- for btop to show gpu usage
     #may want to check the driver version with:
@@ -97,7 +100,6 @@
       g = "lazygit";
       ga = "git add";
       gc = "git commit";
-      gcu = "git add .; git commit -m 'Update'";
       gp = "git push";
       gpl = "git pull";
       gs = "git status";
