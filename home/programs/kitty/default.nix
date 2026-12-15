@@ -1,5 +1,6 @@
 { lib, pkgs, config, ... }:
 {
+  home.packages = [ pkgs.fetch ];
 
   programs.kitty = {
     enable = true;
@@ -18,6 +19,8 @@
       "shift+alt+w" = "move_window_to_top";
     };
     settings = {
+      # show the animated fetch (~3s at 20fps, any key skips) before dropping into the login shell
+      shell = ''${pkgs.bash}/bin/sh -c "${lib.getExe pkgs.fetch} --logo nixos --frames 60; exec \"$SHELL\" --login"'';
       placement_strategy = "top-left";
       scrollback_lines = 10000;
       initial_window_width = 1200;
