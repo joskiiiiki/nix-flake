@@ -9,7 +9,7 @@
     gradle-completion
     gradle
   ];
-  xdg.terminal-exec.settings.default = [ "kitty.desktop" ];
+  xdg.terminal-exec.settings.default = [ "com.mitchellh.ghostty.desktop" ];
   imports = [
     ../home/system/niri/system.nix
     ../home/system/noctalia/system.nix

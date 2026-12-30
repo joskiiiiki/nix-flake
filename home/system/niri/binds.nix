@@ -14,12 +14,12 @@
         Mod+Ctrl+WheelScrollUp cooldown-ms=500 { move-window-down-or-to-workspace-down; }
         Mod+D { focus-column-or-monitor-right; }
         Mod+Down { expel-window-from-column; }
-        Mod+E { spawn "${pkgs.kitty}/bin/kitty" "-1" "yazi"; }
+        Mod+E { spawn "${pkgs.ghostty}/bin/ghostty" "-e" "yazi"; }
         Mod+Home { focus-window-previous; }
         Mod+Left { consume-or-expel-window-left; }
         Mod+Next { focus-window-or-workspace-down; }
         Mod+Prior { focus-window-or-workspace-up; }
-        Mod+Q { spawn "${pkgs.kitty}/bin/kitty" "-1"; }
+        Mod+Q { spawn "${pkgs.ghostty}/bin/ghostty" "--gtk-single-instance=true"; }
         Mod+R cooldown-ms=500 { spawn "desktop-shell" "launcher"; }
         Mod+Right { consume-or-expel-window-right; }
         Mod+S { focus-window-or-workspace-down; }

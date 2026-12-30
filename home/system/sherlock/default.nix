@@ -28,7 +28,7 @@ in
     });
 
     settings = {
-      default_apps.terminal = "kitty";
+      default_apps.terminal = "ghostty";
       appearance = {
         width = 620;
         height = 440;
