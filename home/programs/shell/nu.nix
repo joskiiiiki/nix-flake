@@ -84,8 +84,8 @@
       # ls = "eza --icons=always --no-quotes";
       tree = "eza --icons=always --tree --no-quotes";
       sl = "ls";
-      icat = "${pkgs.kitty}/bin/kitty +kitten icat";
-      ssh = "kitten ssh";
+      icat = "${pkgs.kitty.kitten}/bin/kitten icat";
+      ssh = "ghostty +ssh --";
 
       wireguard-import = "nmcli connection import type wireguard file";
 
@@ -112,7 +112,6 @@
       gcm = "git commit -m";
 
       nixsh = "nix-shell -p --run nu";
-      kitty = "kitty -1";
     };
   };
 
