@@ -25,6 +25,7 @@
     ../home/system/clipman
     ../home/scripts
     ../home/programs/kitty
+    ../home/programs/ghostty
     ../home/programs/shell
     ../home/programs/git
     ../home/programs/spicetify
