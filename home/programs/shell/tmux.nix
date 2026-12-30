@@ -31,7 +31,7 @@ in
     mouse = true;
     shell = "${pkgs.nushell}/bin/nu";
     prefix = "C-s";
-    terminal = "kitty";
+    terminal = "tmux-256color";
     keyMode = "vi";
 
     extraConfig = ''

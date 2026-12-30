@@ -108,7 +108,6 @@ in
         "QT_WAYLAND_DISABLE_WINDOWDECORATION" "1"
         "SDL_VIDEODRIVER" "wayland"
         "CLAUDE_USE_WAYLAND" "1"
-        TERM "kitty"
         TERMINAL "kitty"
         "WLR_BACKEND" "vulkan"
         "WLR_DRM_NO_ATOMIC" "1"
