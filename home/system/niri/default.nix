@@ -1,5 +1,6 @@
-{ pkgs, config, ... }:
+{ pkgs, config, lib, ... }:
 let
+  touch = config.var.touch or false;
   accent     = "#${config.lib.stylix.colors.base0E}";
   screencast     = "#${config.lib.stylix.colors.base0F}";
   background = "#${config.lib.stylix.colors.base00}";
@@ -14,6 +15,8 @@ in
 
   xdg.configFile."niri/config.kdl".text = /* kdl */ ''
     include "~/.config/niri/binds.kdl"
+    // Once per session, without a restart supervisor (see ../mandara)
+    spawn-at-startup "mandara" "run"
     input {
         keyboard {
             xkb {
@@ -32,7 +35,16 @@ in
             click-method "clickfinger"
         }
         focus-follows-mouse max-scroll-amount="10%"
+        ${lib.optionalString touch ''
+          touch { map-to-output "eDP-1"; }
+          tablet { map-to-output "eDP-1"; }
+        ''}
     }
+    ${lib.optionalString touch ''
+      switch-events {
+          tablet-mode-off { spawn "osk" "hide"; }
+      }
+    ''}
     screenshot-path "~/Pictures/Screenshots/%Y-%m-%d %H-%M-%S.png"
     prefer-no-csd
     overview { backdrop-color "${background}"; }
@@ -108,17 +120,33 @@ in
         "__GL_GSYNC_ALLOWED" "0"
         "__GL_VRR_ALLOWED" "0"
     }
-    spawn-at-startup "noctalia"
     window-rule {
         draw-border-with-background false
         geometry-corner-radius ${rounding} ${rounding} ${rounding} ${rounding}
         clip-to-geometry true
     }
     layer-rule {
-      match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+      match namespace="^dms:(bar|notification-popup|dock|popout|osd)$"
       background-effect {
         xray false
         // blur false
+      }
+    }
+    // Mandara asks for blur in the exact shape of its panels; xray false blurs
+    // the windows behind them instead of only the wallpaper.
+    layer-rule {
+      match namespace="^mandara-(bar|floating|launcher|notifications|osd|dock)$"
+      background-effect {
+        xray false
+      }
+    }
+    // sherlock's surface is exactly its visible box, so niri can blur all of it
+    layer-rule {
+      match namespace="^sherlock$"
+      geometry-corner-radius ${rounding}
+      background-effect {
+        blur ${lib.boolToString config.var.theme.blur}
+        xray false
       }
     }
     layer-rule {
@@ -128,7 +156,8 @@ in
     }
 
     layer-rule {
-      match namespace="^noctalia-wallpaper"
+      match namespace="^dms:blurwallpaper$"
+      match namespace="^mandara-wallpaper-backdrop$"
       place-within-backdrop true
     }
     blur {

@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, config, lib, ... }:
 
 {
   xdg.configFile."niri/binds.kdl".text = /* kdl */ ''
@@ -20,11 +20,11 @@
         Mod+Next { focus-window-or-workspace-down; }
         Mod+Prior { focus-window-or-workspace-up; }
         Mod+Q { spawn "${pkgs.kitty}/bin/kitty" "-1"; }
-        Mod+R cooldown-ms=500 { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+        Mod+R cooldown-ms=500 { spawn "desktop-shell" "launcher"; }
         Mod+Right { consume-or-expel-window-right; }
         Mod+S { focus-window-or-workspace-down; }
         Mod+Shift+A { move-column-left-or-to-monitor-left; }
-        Mod+Shift+C { spawn "noctalia" "msg" "panel-open" "clipboard"; }
+        Mod+Shift+C { spawn "desktop-shell" "clipboard"; }
         Mod+Shift+D { move-column-right-or-to-monitor-right; }
         Mod+Shift+F { fullscreen-window; }
         Mod+Shift+Next { move-window-down-or-to-workspace-down; }
@@ -34,6 +34,10 @@
         Mod+Shift+W { move-window-up-or-to-workspace-up; }
         Mod+Shift+period { set-dynamic-cast-window; }
         Mod+Tab { toggle-overview; }
+        ${lib.optionalString (config.var.touch or false) ''
+          Mod+K { spawn "osk" "toggle"; }
+          Mod+Shift+R { spawn "rotation-lock"; }
+        ''}
         Mod+Up { consume-window-into-column; }
         Mod+V { toggle-window-floating; }
         Mod+W { focus-window-or-workspace-up; }

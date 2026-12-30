@@ -1,5 +1,5 @@
 {
-  rounding = 12;
+  rounding = 16;
   gaps-in = 6;
   gaps-out = 6 * 2;
   system-opacity = 0.7;

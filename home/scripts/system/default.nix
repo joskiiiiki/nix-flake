@@ -12,12 +12,13 @@ let
     {
       pl ? "",
     }:
-    "noctalia dmenu -p \"${pl}\"";
+    "desktop-shell dmenu -p \"${pl} \"";
 
-  dyntarget = pkgs.writeShellScriptBin # bash
-    ''
-      niri msg action set-dynamic-cast-window --id $(niri msg --json pick-window | jq .id)      
-    '';
+  dyntarget = pkgs.writeShellScriptBin "pick-dyn-target" /* bash */ ''
+    # Nothing to do when the pick is cancelled
+    id=$(niri msg --json pick-window | ${pkgs.jq}/bin/jq -e .id) || exit 0
+    niri msg action set-dynamic-cast-window --id "$id"
+  '';
   mirror =
 
     pkgs.writeScriptBin "screen-mirror" # nu
@@ -35,9 +36,8 @@ let
 
   powermenu = pkgs.writeScriptBin "powermenu" /* nu */ ''
     #!/usr/bin/env nu
-    if (pidof dms | is-not-empty ) {
-      dms ipc call powermenu open
-      
+    if (desktop-shell current) != "none" {
+      desktop-shell powermenu
     } else {
       let opts = {
         "󰍃  Logout": {|| niri msg action quit}
@@ -74,6 +74,8 @@ let
           "󰈊  Dynamic Cast Target": {|| sleep 200ms; pick-dyn-target}
           "󱜤  Screen Mirror": {|| screen-mirror}
           "󰚥  Power Mode": {|| powermode}
+          "󰍹  Switch Shell": {|| desktop-shell toggle}
+          "󰗼  Exit Shell": {|| desktop-shell exit}
       }
 
       let selected = $opts | columns | str join "\n" | ${dmenu { pl = "Select an action ..."; }}
@@ -83,7 +85,7 @@ let
 in
 {
   home.packages = [
-    # dyntarget
+    dyntarget
     powermenu
     quickmenu
     mirror

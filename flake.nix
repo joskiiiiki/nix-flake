@@ -14,26 +14,20 @@
       url = "github:NotAShelf/nvf";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    vercel-nvim = {
-      url = "github:tiesen243/vercel.nvim";
-      flake = false;
-    };
     stylix.url = "github:danth/stylix";
-    # vicinae = {
-    #   url = "github:vicinaehq/vicinae";
-    # };
 
-    claude-desktop = {
-      url = "github:aaddrick/claude-desktop-debian";
+    dms = {
+      url = "github:duxlabs-dev/dux-shell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    mandara = {
+      url = "github:theHamdiz/mandara";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia = {
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs"; # this line is optional, prevents downloading two versions of nixpkgs but disables cache
     };
-    # affinity = {
-    #   url = "github:mrshmllow/affinity-nix";
-    # };
     palettify = {
       url = "github:joskiiiiki/palettify-rust";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -47,19 +41,29 @@
       utils = import ./utils.nix { inherit nixpkgs inputs; };
       lib = nixpkgs.lib.extend (_: _: import ./lib/colors.nix { lib = nixpkgs.lib; });
       overlays = [
-        inputs.claude-desktop.overlays.default
         (final: prev: {
-          # affinity = inputs.affinity.packages.${system}.affinity-v3;
           palettify = inputs.palettify.packages.${system}.default;
+          # khal's sphinx docs don't produce man pages; the empty "man" output fails the build
+          khal = prev.khal.overrideAttrs (old: {
+            outputs = builtins.filter (o: o != "man") old.outputs;
+          });
         })
       ];
       modules = with inputs; [
         home-manager.nixosModules.home-manager
         stylix.nixosModules.stylix
+        mandara.nixosModules.default
       ];
     in
     {
       nixosConfigurations = {
+        niX1os = utils.mkDesktopSystem {
+          inherit system overlays;
+          modules = modules ++ [
+            inputs.nixos-hardware.nixosModules.lenovo-thinkpad-x1-yoga
+          ];
+          config = ./hosts/niX1os/configuration.nix;
+        };
         nixos = utils.mkDesktopSystem {
           inherit system overlays;
           modules = modules ++ [ inputs.nixos-hardware.nixosModules.lenovo-thinkpad-t14 ];

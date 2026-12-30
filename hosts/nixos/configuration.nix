@@ -17,7 +17,7 @@
     ../../nixos/xdg-portal.nix
     ../../nixos/variables-config.nix
 
-    ../../themes/stylix/nixy.nix
+    ../../themes/stylix/vercel.nix
 
     ../../shared/configuration.nix
 

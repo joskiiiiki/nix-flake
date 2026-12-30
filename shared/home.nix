@@ -7,10 +7,12 @@
 {
   imports = [
     # ../secrets
-    # ../home/system/dms
-    ../home/system/noctalia
-    ../home/programs/vim
-    ../home/programs/obsidian
+    ../home/system/dms
+    ../home/system/mandara
+    ../home/system/sherlock
+    # ../home/system/noctalia
+    # ../home/programs/vim
+    
     # ../home/system/vicinae
     ../home/programs/direnv
     ../home/programs/btop
@@ -28,7 +30,7 @@
     ../home/programs/spicetify
     ../home/programs/yazi
     ../home/programs/lazygit
-    ../home/programs/zed
+    # ../home/programs/zed
     ../home/programs/helix
     ../home/programs/lsp
 
@@ -38,36 +40,24 @@
   };
   home.packages = with pkgs; [
 
-    claude-desktop
-
     vesktop # Chat
     vlc # Video player
-    pomodoro-gtk
-    typora
 
     proton-pass
 
     vivaldi
     vivaldi-ffmpeg-codecs
-    ungoogled-chromium
+    # ungoogled-chromium
     obsidian
     zellij
     vscode
-    notion-electron
-    intellij-idea
-    anki
+    # notion-electron
+    # intellij-idea
 
     kdePackages.filelight
 
     texliveMedium
-    # office
-    libreoffice-stable
-    spotatui
-    hunspell
-    hunspellDicts.de-de
-    hunspellDicts.en-us-large
     zotero
-    onlyoffice-desktopeditors
     # Dev
     python3
     jq
@@ -78,7 +68,6 @@
     optipng
     pfetch
     pandoc
-    overskride
 
     fresh-editor
 
@@ -104,8 +93,6 @@
     palettify
 
     claude-code
-    todoist-electron
-    code-cursor
 
     pdftk
     ghostscript

@@ -13,6 +13,7 @@
   imports = [
     ../home/system/niri/system.nix
     ../home/system/noctalia/system.nix
+    ../home/system/mandara/system.nix
     ../nixos/printing.nix
     ../nixos/docker.nix
   ];

@@ -31,6 +31,5 @@
       "udev.log_priority=3"
       "psmouse.synaptics_intertouch=0"
     ];
-    initrd.verbose = false;
   };
 }

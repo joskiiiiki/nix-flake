@@ -54,7 +54,6 @@ in
     fd
     bc
     gcc
-    git-ignore
     xdg-utils
     wget
     curl

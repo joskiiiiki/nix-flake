@@ -23,8 +23,8 @@
     # };
 
     iconTheme = {
-      package = pkgs.nordzy-icon-theme;
-      name = "Nordzy-green-dark";
+      package = pkgs.whitesur-icon-theme;
+      name = "WhiteSur";
     };
 
     font = { name = config.stylix.fonts.sansSerif.name; };
